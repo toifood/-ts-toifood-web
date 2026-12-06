@@ -11,6 +11,21 @@ ADD NEW ENTRIES AT THE TOP FOR NEW TOPICS; UPDATE IN PLACE FOR EXISTING ONES.
 FORMAT: ## ISSUE:{NAME} {YYYY-MM-DD HH:MM} → {CONTENT}
 
 ####### <!-- ANCHOR MARKER - ADD OR UPDATE ENTRIES DIRECTLY BELOW THIS LINE -->
+## ISSUE:ROADMAP 2026-12-07 12:53 ▸ main still at 626e222 (114 days, no commits). All seven gaps remain open, plus two new copy conflicts on deletion timing and the cuisine feature
+
+The latest commit on `main` is still `626e222` (2026-08-15). I re-read the pages, redirects and well-known files today. Item numbers 1–7 are unchanged from the 2026-11-16 entry.
+
+1. **Pricing disclosure gap: still open.** `frontend/src/pages/Terms.jsx` says "Contact us for details on available premium tiers and pricing" and is still dated April 2026. `FAQ.jsx` lines 9–10 describe a metered Premium tier, and I found no price on the pages read.
+2. **Hard-coded rate limits: still open.** The quotas in `FAQ.jsx` lines 9–10 are static text, although `_redirects` forwards `/app-config` to `api.toifood.co.nz`.
+3. **og-worker orphaned: still open.** I found no caller for `og-worker/` in this repo; callers outside it were not checked. The header comment in `frontend/functions/sitemap.xml.js` still refers to the deleted `functions/recipe/[token].js`.
+4. **assetlinks fingerprint placeholder: still open.** `sha256_cert_fingerprints` is still `REPLACE_WITH_SHA256_FROM_PLAY_CONSOLE`, so this file cannot verify Android App Links.
+5. **AASA points at a route this site does not serve: still open.** It claims `/recipe/*`, and `App.jsx` has no such route.
+6. **AnnouncementNote stack orphaned: still open.** The components and pages read today do not import it.
+7. **No 404 route: still open.** `App.jsx` has no `path="*"` route, and `/* /index.html 200` returns 200 for unknown URLs.
+8. **New: account deletion timing conflicts.** `Privacy.jsx` §7 says data "is removed within 30 days" after a deletion request. §9 says "All data is permanently removed immediately", and `FAQ.jsx` (`delete-account`) also says immediately. Confirm what the backend does, then state one rule, separating in-app deletion from email requests if they differ.
+9. **New: cuisine selection is not marked as Premium on the homepage.** `Home.jsx` ("Cuisine Focus") offers up to 7 cuisine regions with no tier caveat, while `Privacy.jsx` §2 calls this a "premium feature". Confirm the gating and label the homepage card or correct the policy.
+
+**Priority:** items 4, 5 and 7 affect the share and deep-link flow. Items 8, 1, 9 and 2 are disclosure risks. Items 3 and 6 are cleanup.
 ## ISSUE:ROADMAP 2026-11-16 11:27 ▸ main still at 626e2224 (93 days, no commits). All seven open gaps carry over unchanged
 
 `main` HEAD is still `626e2224` (2026-08-15T11:06Z, "feat: homepage avocado hero, floating navbar, email cleanup"). That is 93 days with no commits. I confirmed the HEAD SHA today but did not re-read the individual files, so the findings from the 2026-11-09 entry still hold and the item numbers are unchanged. This updates that entry.
