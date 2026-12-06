@@ -11,6 +11,18 @@ ADD NEW ENTRIES AT THE TOP FOR NEW TOPICS; UPDATE IN PLACE FOR EXISTING ONES.
 FORMAT: ## ASSET:{NAME} {YYYY-MM-DD HH:MM} → {CONTENT}
 
 ####### <!-- ANCHOR MARKER - ADD OR UPDATE ENTRIES DIRECTLY BELOW THIS LINE -->
+## ASSET:ROADMAP 2026-12-07 12:53 ▸ Shipped surface unchanged at 626e222 (114 days, no commits), with deletion timing and cuisine tiering now flagged as needing confirmation
+
+The latest commit on `main` is still `626e222` (2026-08-15).
+
+- **Marketing site:** `App.jsx` serves `/`, `/privacy`, `/policy` (alias), `/terms`, `/faq` and `/contact`.
+- **Generation tiers advertised:** `FAQ.jsx` describes Basic (local model) and Premium (Claude by Anthropic) with hourly quotas. Pricing and quota gaps are in ROADMAP ISSUE items 1–2.
+- **Store distribution:** `Home.jsx` links to the App Store (`id6761888929`) and Google Play (`com.toifood.app`).
+- **Account deletion path disclosed:** both `FAQ.jsx` and `Privacy.jsx` give an in-app route and an email fallback. The stated removal timing is inconsistent (ISSUE item 8).
+- **Legal and contact:** `Terms.jsx` (April 2026), `Privacy.jsx` (11 May 2026) and `Contact.jsx` are in place.
+- **Infra:** `_redirects` has 10 redirect rules (301) to `api.toifood.co.nz` plus the SPA catch-all. `functions/sitemap.xml.js` re-serves the backend sitemap.
+
+**Still excluded from the baseline:** Universal/App Links, allergen and dietary notes, og-worker share cards and not-found handling (ISSUE items 3–7).
 ## ASSET:ROADMAP 2026-11-16 11:27 ▸ Q4 baseline unchanged at 626e2224 (93 days, no commits). Shipped surface is the same, and deep linking, AI-safety messaging, og-worker and 404 handling stay off the asset list
 
 `main` is still at `626e2224` (2026-08-15). I confirmed the HEAD SHA today but did not re-read the individual files, so the baseline from the 2026-11-09 entry still holds:
