@@ -11,6 +11,27 @@ ADD NEW ENTRIES AT THE TOP FOR NEW TOPICS; UPDATE IN PLACE FOR EXISTING ONES.
 FORMAT: ## ISSUE:{NAME} {YYYY-MM-DD HH:MM} → {CONTENT}
 
 ####### <!-- ANCHOR MARKER - ADD OR UPDATE ENTRIES DIRECTLY BELOW THIS LINE -->
+## ISSUE:ARCHITECTURE 2026-12-07 13:01 ▸ No commits for 114 days and the known defects checked today are still live. Three items are new to the Q4 log: conflicting deletion promises, weak failure handling in the sitemap proxy, and Cloudflare-managed rules in the served `robots.txt`
+
+This updates the 2026-11-23 12:26 entry. `main` is still `626e222`, there are no PRs, and production still serves `assets/index-C5Rnj4h4.js`.
+
+**New: the deletion promises conflict.** `frontend/src/pages/Privacy.jsx` §7 says data is "removed within 30 days" of a deletion request. §9 of the same page says in-app deletion removes all data "immediately", and the `delete-account` answer in `FAQ.jsx` also says "immediately". §7 may be meant for emailed requests and §9 for in-app deletion, but the text does not say so. Check what `ts-toifood-back` actually does, then make all three statements match it. This is a user-facing legal commitment, so it ranks alongside the SEO and caching fixes.
+
+**New: the sitemap proxy handles upstream failure poorly.** `frontend/functions/sitemap.xml.js` passes on the upstream status but always labels the body `application/xml`, so an HTML error page would be served as XML. A network failure in `fetch` is not caught. The `cf: { cacheTtl: 3600 }` option is not limited by status, so an error response may also be cached for up to an hour. Use `cacheTtlByStatus` to cache only successful responses, and return a plain 502 or 503 on failure. This was found by reading the code; no failure was reproduced.
+
+**New to this log: the served `robots.txt` is not just the repo file.** Cloudflare now prepends a managed block, with `Content-Signal: search=yes,ai-train=no,use=reference` and `Disallow: /` for a list of crawlers including GPTBot, ClaudeBot and Google-Extended. `app.toifood.co.nz` gets the same block. The 2026-10-19 entry recorded the file as 71 bytes, which matches the repo file alone. Confirm that this dashboard setting is intentional, because it is not version-controlled here.
+
+**Still open, re-checked today:**
+- `robots.txt` still declares `Sitemap: https://app.toifood.co.nz/sitemap.xml`, which returns HTML. It should be `https://toifood.co.nz/sitemap.xml`.
+- `_headers` still sends `no-store` on images, fonts and the hashed bundle.
+- The AASA file is still `application/octet-stream`.
+- `assetlinks.json` still has the placeholder fingerprint.
+- `/recipe/abc` still returns 200 with the SPA shell.
+- `og:image` is still relative in `index.html`, with no `og:url` or canonical link.
+
+The cleanup and housekeeping items from 2026-11-23 also remain, since the source has not changed. One correction: `frontend/dist/` tracks 10 files, not the 12 reported earlier.
+
+**Suggested next step:** ship one PR with the `robots.txt` line, the `_headers` scoping and the deletion wording, once the backend behaviour is confirmed. It needs a named owner.
 ## ISSUE:ARCHITECTURE 2026-11-23 12:26 ▸ Still no commits since `626e222` (100 days, `pushed_at` 2026-08-15T11:06:46Z). Every finding from the 2026-11-16 entry is still live in production.
 
 This entry updates the 2026-11-16 11:39 entry in place and changes none of its conclusions. Re-audit on 2026-11-23:
