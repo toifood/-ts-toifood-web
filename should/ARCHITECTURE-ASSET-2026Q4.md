@@ -11,6 +11,15 @@ ADD NEW ENTRIES AT THE TOP FOR NEW TOPICS; UPDATE IN PLACE FOR EXISTING ONES.
 FORMAT: ## ASSET:{NAME} {YYYY-MM-DD HH:MM} → {CONTENT}
 
 ####### <!-- ANCHOR MARKER - ADD OR UPDATE ENTRIES DIRECTLY BELOW THIS LINE -->
+## ASSET:ARCHITECTURE 2026-12-07 13:01 ▸ Source and deployment unchanged at `626e222` (114 days). The sitemap proxy is healthy with 538 URLs, and Cloudflare-managed crawler rules are now recorded as part of the edge layer
+
+This updates the 2026-11-23 12:26 entry. The architecture is still a stateless Cloudflare setup: the `toifood-web` Pages site (React 18 and Vite 5 in `frontend/`, with one Pages Function) and the `toifood-og` Worker in `og-worker/`, which has no callers in this repo. There is no database or Prisma schema, and no migration is in flight.
+
+**Verified live on 2026-12-07:** the bundle is `index-C5Rnj4h4.js` with `index-C8-5qEQ2.css`. `/sitemap.xml` returns `application/xml` with 538 `<loc>` entries, all on `app.toifood.co.nz`, and the latest `lastmod` is 2026-10-05T02:51:44Z. `/health` returns 301 to `api.toifood.co.nz/health`. `app.toifood.co.nz/robots.txt` still declares `https://toifood.co.nz/sitemap.xml`, so the cross-repo sitemap contract holds and `functions/sitemap.xml.js` should stay in this repo.
+
+**Edge configuration outside the repo:** the served `robots.txt` consists of a Cloudflare-managed block followed by the contents of `frontend/public/robots.txt`. The managed block sets content signals and blocks a list of crawlers. Redeploying from source does not define it, so check the Cloudflare zone settings when verifying or rebuilding the setup.
+
+**Recovery:** rebuild from `main` with `npm ci && npm run build` in `frontend/`, or roll back to an earlier Pages deployment. Deploy the Worker separately from `og-worker/`. Do not deploy the committed `frontend/dist/` (10 files), which is not what production serves. After recovery, check that `/sitemap.xml` returns XML with a non-zero URL count and that `robots.txt` still includes both the managed rules and the repo's lines.
 ## ASSET:ARCHITECTURE 2026-11-23 12:26 ▸ Architecture is unchanged since `626e222` (100 days idle). It is a Vite/React SPA on Cloudflare Pages, with a sitemap proxy function and static headers and redirects.
 
 This entry updates the 2026-11-16 11:39 entry in place. The decisions below were re-verified on 2026-11-23.
